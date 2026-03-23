@@ -1,0 +1,90 @@
+Exercise 4-2 numerical summary
+========================================
+
+Definition used:
+E2 = ||r||_2 = sqrt(sum_i (y_i - yhat_i)^2)
+
+1) Quadratic least-squares fit
+   y = A x^2 + B x + C
+   A = 0.18493463
+   B = -5.26423533
+   C = 88.29545455
+   E2 = 13.12856719
+   SSE = 172.35927638
+   RMSE = 2.67985756
+   Vertex: x* = 14.23269215, y* = 50.83333412
+
+2) Interpolation on x = 1:0.01:24
+   Linear interpolation: E2 on the original 24 nodes = 0.00000000e+00
+   Natural cubic spline: E2 on the original 24 nodes = 0.00000000e+00
+   (Both are essentially zero because interpolation passes exactly through the data nodes.)
+
+3) Nonlinear cosine least-squares fit
+   y = A cos(B x) + C
+   A = 14.61218490
+   B = 0.21453597
+   C = 62.98773619
+   E2 = 6.13059628
+   SSE = 37.58421080
+   RMSE = 1.25140273
+   Implied period T = 2π/B = 29.28732845 h
+   Minimum occurs near x = π/B = 14.64366423 h
+
+4) Initial-guess sensitivity for the nonlinear cosine fit
+   Scan grid:
+   A0 in [np.float64(-20.0), np.float64(-15.0), np.float64(-10.0), np.float64(-5.0), np.float64(0.0), np.float64(5.0), np.float64(10.0), np.float64(15.0), np.float64(20.0)]
+   B0 in [np.float64(0.05), np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4), np.float64(0.45), np.float64(0.5)]
+   C0 in [np.float64(50.0), np.float64(55.0), np.float64(60.0), np.float64(65.0), np.float64(70.0)]
+   Total runs = 450
+
+   Dominant converged solutions (clustered after rounding to 3 decimals):
+   [A, B, C] = [14.612, 0.215, 62.988], E2 = 6.130596, count = 253
+   [A, B, C] = [14.612, -0.215, 62.988], E2 = 6.130596, count = 13
+   [A, B, C] = [-3.690, 0.409, 59.960], E2 = 44.480633, count = 119
+   [A, B, C] = [-3.285, 0.687, 59.998], E2 = 44.899416, count = 20
+   [A, B, C] = [-2.149, 0.945, 60.115], E2 = 45.712841, count = 1
+
+   Summary by B0:
+      B0  global_rate   mean_E2    min_E2    max_E2
+0.050000     0.733333 16.844770  6.130596 46.308747
+0.100000     0.911111  9.701987  6.130596 46.308746
+0.150000     1.000000  6.130596  6.130596  6.130596
+0.200000     1.000000  6.130596  6.130596  6.130596
+0.250000     1.000000  6.130596  6.130596  6.130596
+0.300000     0.844444 12.156958  6.130596 45.848654
+0.350000     0.422222 28.328102  6.130596 45.848654
+0.400000     0.000000 44.480633 44.480633 44.480633
+0.450000     0.000000 44.480633 44.480633 44.480633
+0.500000     0.000000 45.444846 44.899416 45.848654
+
+   Summary by A0:
+        A0  global_rate   mean_E2
+-20.000000     0.540000 23.923178
+-15.000000     0.520000 24.726741
+-10.000000     0.460000 27.127402
+ -5.000000     0.420000 28.578014
+  0.000000     0.600000 21.607413
+  5.000000     0.700000 17.772409
+ 10.000000     0.700000 17.772409
+ 15.000000     0.680000 18.566771
+ 20.000000     0.700000 17.772409
+
+   Summary by C0:
+       C0  global_rate   mean_E2
+50.000000     0.622222 20.728202
+55.000000     0.622222 20.733314
+60.000000     0.600000 21.626162
+65.000000     0.577778 22.519010
+70.000000     0.533333 24.308172
+
+Interpretation:
+1) The cosine model fits the data much better than the quadratic model.
+   E2 ratio = 0.466966; SSE ratio = 0.218057.
+2) The nonlinear fit is most sensitive to the initial frequency guess B0.
+3) When B0 is in roughly [0.15, 0.25], the optimizer always reaches the global minimum in this scan.
+4) For B0 >= 0.40, the optimizer is trapped in poor local minima in this scan.
+5) Sensitivity to A0 and C0 exists, but it is weaker than the sensitivity to B0.
+
+Plot/font note:
+The runtime environment does not provide the native Times New Roman font file.
+Plots therefore use LaTeX rendering with the newtx Times-compatible serif package.
